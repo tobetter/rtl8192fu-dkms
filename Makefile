@@ -902,7 +902,7 @@ ifeq ($(CONFIG_RTL8192F), y)
 
 RTL871X = rtl8192f
 ifeq ($(CONFIG_USB_HCI), y)
-MODULE_NAME = 8192fu
+MODULE_NAME = rtl8192fu
 MODULE_SUB_NAME = 8192fu
 endif
 ifeq ($(CONFIG_PCI_HCI), y)
