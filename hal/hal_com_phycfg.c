@@ -14,6 +14,8 @@
  *****************************************************************************/
 #define _HAL_COM_PHYCFG_C_
 
+#include <linux/string.h>
+
 #include <drv_types.h>
 #include <hal_data.h>
 
@@ -5180,9 +5182,9 @@ PHY_ConfigRFWithTxPwrTrackParaFile(
 				if (strlen(szLine) < 10 || szLine[0] != '[')
 					continue;
 
-				strncpy(band, szLine + 1, 2);
-				strncpy(path, szLine + 5, 1);
-				strncpy(sign, szLine + 8, 1);
+				strscpy(band, szLine + 1, 2);
+				strscpy(path, szLine + 5, 1);
+				strscpy(sign, szLine + 8, 1);
 
 				i = 10; /* szLine+10 */
 				if (!ParseQualifiedString(szLine, &i, rate, '[', ']')) {
